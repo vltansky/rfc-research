@@ -13,6 +13,35 @@ metadata:
 
 Produce a well-researched RFC (Request for Comments) document by investigating real implementations, patterns, and prior art across GitHub repositories using octocode MCP tools.
 
+## Phase 0: Pre-flight Check
+
+Before starting, verify octocode MCP is available by checking if `mcp__octocode__githubSearchRepositories` (or any `mcp__octocode__*` tool) is in your available tools.
+
+**IF octocode tools are available:** proceed to Phase 1.
+
+**IF octocode tools are NOT available:** stop and tell the user:
+
+```
+Octocode MCP server is not configured. This skill requires it for GitHub code research.
+
+Install options:
+
+1. npm (recommended):
+   npx -y @anthropic-ai/claude-code mcp add octocode -- npx -y octocode-mcp
+
+2. Manual — add to ~/.claude/settings.json under "mcpServers":
+   {
+     "octocode": {
+       "command": "npx",
+       "args": ["-y", "octocode-mcp"]
+     }
+   }
+
+After adding, restart Claude Code and re-run this skill.
+```
+
+Do NOT proceed without octocode MCP. The skill cannot produce evidence-backed RFCs without it.
+
 ## Workflow
 
 ### Phase 1: Scope the RFC
