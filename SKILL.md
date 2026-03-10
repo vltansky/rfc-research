@@ -46,14 +46,18 @@ Do NOT proceed without octocode MCP. The skill cannot produce evidence-backed RF
 
 ### Phase 1: Scope the RFC
 
-Extract from the user's request:
+Use `AskUserQuestion` to clarify scope before researching. Only ask about what's missing or ambiguous from the user's request — skip questions you can infer.
 
-1. **Title** - concise name for the proposal
-2. **Problem statement** - what problem does this solve?
-3. **Research domains** - repos, libraries, or ecosystems to investigate
-4. **Decision drivers** - what matters most? (performance, DX, compatibility, etc.)
+**Question 1 — Problem & scope** (ask if problem statement is vague):
+- "What specific problem are you trying to solve?" with options based on what you inferred from their request
 
-If any of these are unclear, ask the user before proceeding. Present a brief summary:
+**Question 2 — Research targets** (ask if not obvious):
+- "Which ecosystems/repos should I investigate?" with options like specific libraries, orgs, or "Open-ended — find the best options"
+
+**Question 3 — Decision drivers** (always ask — priorities shape the RFC):
+- "What matters most for this decision?" with options like: Performance, Developer experience, Compatibility/migration cost, Community/ecosystem size — allow multi-select
+
+After answers, present a brief summary:
 
 ```
 RFC: [Title]
@@ -191,10 +195,12 @@ For each alternative:
 ### Phase 5: Deliver
 
 1. Present the RFC in the conversation
-2. Ask the user:
-   - "Save this RFC to a file?" (suggest `docs/rfcs/NNNN-[slug].md`)
-   - "Any sections need deeper research?"
-   - "Ready to share for review?"
+2. Use `AskUserQuestion` to collect feedback:
+   - "How should we proceed?" with options:
+     - "Save to file" (saves to `docs/rfcs/NNNN-[slug].md`)
+     - "Deeper research on specific sections" (follow up asking which sections)
+     - "Revise proposal" (follow up asking what to change)
+     - "Looks good" (done)
 
 ## Research Quality Gates
 
